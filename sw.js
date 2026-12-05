@@ -1,6 +1,6 @@
 // Service worker do YoHo!: guarda o app no aparelho para abrir rápido e funcionar sem internet.
 // Ao publicar uma versão nova, mude VERSION: o app oferece "Atualizar" na próxima abertura.
-const VERSION = 'yoho-2026-12-05a';
+const VERSION = 'yoho-v15-2026-12-05';
 const APP = `${VERSION}-app`;
 const SHELL = [
   './',

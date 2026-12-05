@@ -539,6 +539,7 @@
         place-items: center;
         font: 800 24px var(--head);
         background: rgba(11, 16, 22, 0.75);
+        pointer-events: none; /* senão o aviso "rouba" o ponteiro do canvas e o destaque pisca */
       }
       .overlay {
         position: absolute;
@@ -1176,6 +1177,214 @@
       body.in-lesson .songbar,
       body.in-lesson .not-lesson {
         display: none !important;
+      }
+
+      /* ---------- treino: escuta pelo microfone (src/training/listen.js) */
+      .lb-best {
+        margin-left: auto;
+      }
+      .lb-listen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+        margin-top: 4px;
+        padding: 8px 10px;
+        background: var(--panel2);
+        border: 1px solid var(--felt);
+        border-radius: var(--r);
+      }
+      .lb-listen b::before {
+        content: '';
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 8px;
+        border-radius: 50%;
+        background: var(--felt);
+        animation: rec-blink 1.2s ease-in-out infinite;
+      }
+      @keyframes rec-blink {
+        50% {
+          opacity: 0.3;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lb-listen b::before {
+          animation: none;
+        }
+      }
+      .lb-meter {
+        width: 110px;
+        height: 10px;
+        border-radius: 6px;
+        background: #26303a;
+        overflow: hidden;
+      }
+      .lb-meter i {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: #66d17a;
+        transition: width 0.08s linear;
+      }
+      .lb-heard {
+        flex: 1 1 180px;
+        font-size: 14px;
+        color: var(--ink2);
+      }
+      .countin {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        font: 800 clamp(36px, 9vw, 88px) var(--head);
+        color: var(--sun);
+        text-shadow:
+          0 0 4px #000,
+          0 2px 20px #000;
+      }
+      .report {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: grid;
+        align-content: start;
+        gap: 10px;
+        padding: 14px 16px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        background: var(--panel);
+      }
+      .rp-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .rp-score {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 80px;
+        height: 80px;
+        border: 5px solid var(--felt);
+        border-radius: 50%;
+        font: 800 23px var(--head);
+      }
+      .rp-score.ok {
+        border-color: #66d17a;
+      }
+      .rp-score.mid {
+        border-color: var(--sun);
+      }
+      .rp-sum {
+        flex: 1;
+      }
+      .rp-sum h3 {
+        font-size: 22px;
+      }
+      .rp-sum p {
+        margin: 2px 0 0;
+        color: var(--ink2);
+      }
+      .rp-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+        gap: 6px;
+        margin: 0;
+      }
+      .rp-stats div {
+        padding: 6px 10px;
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .rp-stats dt {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .rp-stats dd {
+        margin: 0;
+        font: 700 17px var(--head);
+      }
+      .report h4 {
+        margin: 4px 0 0;
+        font: 700 16px var(--head);
+      }
+      .report p {
+        margin: 0;
+      }
+      .rp-tips {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .rp-bars {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .rp-bar {
+        display: grid;
+        justify-items: center;
+        align-content: start;
+        gap: 4px;
+        min-width: 54px;
+        padding: 4px 8px 7px;
+        color: var(--ink);
+        background: var(--panel2);
+        border: 2px solid var(--felt);
+        border-radius: 10px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .rp-bar.ok {
+        border-color: #37804a;
+      }
+      .rp-bar.mid {
+        border-color: #8a7222;
+      }
+      .rp-bar:hover {
+        background: var(--hover);
+      }
+      .rp-bar span {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3px;
+        max-width: 96px;
+      }
+      .report i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+      .report i.certa {
+        background: #66d17a;
+      }
+      .report i.cedo,
+      .report i.tarde {
+        background: var(--sun);
+      }
+      .report i.parcial,
+      .report i.ligada {
+        background: var(--sky);
+      }
+      .report i.errada {
+        background: var(--felt);
+      }
+      .report i.faltou {
+        border: 2px solid var(--felt);
+      }
+      .rp-legend i {
+        margin: 0 2px 0 8px;
+      }
+      .rp-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
       }
 
       /* ---------- página "Como funciona" */
@@ -1845,6 +2054,7 @@
             <div class="lessonbar" id="lessonBar" hidden>
               <div class="lb-top">
                 <span class="lb-where" id="lbWhere"></span>
+                <span class="lb-best small" id="lbBest"></span>
                 <span id="lbStars"></span>
               </div>
               <h2 class="lb-title" id="lbTitle"></h2>
@@ -1869,6 +2079,19 @@
                   Praticar
                 </button>
                 <button
+                  class="btn"
+                  id="lbCoach"
+                  type="button"
+                  title="Toque a lição: o YoHo! ouve pelo microfone e analisa as notas e o ritmo"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"
+                    />
+                  </svg>
+                  Me escute
+                </button>
+                <button
                   class="btn primary"
                   id="lbDone"
                   type="button"
@@ -1888,6 +2111,13 @@
                 <span class="tspacer"></span>
                 <button class="btn" id="lbNext" type="button">Próxima lição →</button>
                 <button class="btn" id="lbExit" type="button">Sair do treino</button>
+              </div>
+              <div class="lb-listen" id="listenStrip" hidden>
+                <b id="lsState" role="status"></b>
+                <span class="lb-meter" title="Volume que o microfone está ouvindo"><i id="lsLevel"></i></span>
+                <span class="lb-heard" id="lsHeard"></span>
+                <button class="btn primary" id="lsStop" type="button">Terminar e analisar</button>
+                <button class="btn" id="lsCancel" type="button">Cancelar</button>
               </div>
               <p class="lb-feedback" id="lbFeedback" role="status" hidden></p>
             </div>
@@ -1920,6 +2150,9 @@
             </div>
             <div class="stagewrap" id="stageWrap">
               <canvas id="stage" aria-label="Notas caindo sobre o teclado e os baixos"></canvas>
+              <!-- treino: contagem antes de a escuta começar e relatório do que foi tocado -->
+              <div class="countin" id="countIn" aria-live="assertive" hidden></div>
+              <div class="report" id="report" role="region" aria-labelledby="rpTitle" hidden></div>
               <div class="overlay" id="overlay" hidden>
                 <div class="ovbox">
                   <p id="ovMsg">Processando…</p>
@@ -2101,6 +2334,10 @@
               <b>Praticar</b> repete sem parar, devagar no começo. Toque junto na sua sanfona até sair do começo ao fim.
             </li>
             <li>
+              <b>Me escute</b> ouve pelo microfone enquanto você toca e mostra o que acertou, o que faltou e como foi o
+              ritmo. Com 80% ou mais, conta como Consegui!
+            </li>
+            <li>
               <b>Consegui!</b> dá as estrelas e sobe a velocidade: ★ a partir de 50%, ★★ a partir de 75%, ★★★ a 100%.
               Uma estrela já abre a próxima lição.
             </li>
@@ -2192,6 +2429,14 @@
             <ul>
               <li>A lição abre no palco, com o objetivo e como tocar (dedos e onde olhar) logo acima das notas.</li>
               <li><b>Ouvir</b> toca uma vez. <b>Praticar</b> repete sem parar: toque junto na sua sanfona.</li>
+              <li>
+                <b>Me escute</b> analisa o que você toca. Permita o microfone, espere a contagem de um compasso e toque
+                junto com as notas: o app fica em silêncio para ouvir só você (se ligar o metrônomo, use fones). No fim
+                (ou ao apertar <b>Terminar e analisar</b>) aparece o aproveitamento, nota por nota e compasso por
+                compasso, com o que treinar; tocando num compasso você pratica só ele. Com 80% ou mais na lição inteira,
+                conta como Consegui!. A análise acontece no seu navegador e o áudio não é enviado a lugar nenhum. Ela
+                pode errar com barulho ao redor ou acordes muito cheios.
+              </li>
               <li>
                 Conseguiu tocar do começo ao fim sem parar? Aperte <b>Consegui!</b>: você ganha estrelas pela velocidade
                 (★ a partir de 50%, ★★ a partir de 75%, ★★★ a 100%) e a velocidade sobe um degrau. Uma estrela já abre a
@@ -2571,7 +2816,12 @@
     </div>
     <script>
       // PWA: instala o service worker (app offline e instalável) e avisa quando houver versão nova
-      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      // (dentro do claude.ai a página roda isolada e o navegador nega o service worker: aí só segue sem ele)
+      let swOk = false;
+      try {
+        swOk = 'serviceWorker' in navigator && !!navigator.serviceWorker && location.protocol.startsWith('http');
+      } catch {}
+      if (swOk) {
         const hadController = !!navigator.serviceWorker.controller;
         let reloading = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
